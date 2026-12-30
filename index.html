@@ -299,7 +299,7 @@ function type(text) {
   let i = 0;
   timer = setInterval(() => { chat.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(timer); }, 24);
 }
-let audio;
+let audio, playing = null;
 function siren() {
   audio = audio || new (window.AudioContext || window.webkitAudioContext)();
   audio.resume();
@@ -307,13 +307,21 @@ function siren() {
   o.type = "triangle"; g.gain.value = 0.12;
   for (let i = 0; i < 3; i++) { o.frequency.setValueAtTime(600, t + i); o.frequency.linearRampToValueAtTime(1100, t + i + 0.5); o.frequency.linearRampToValueAtTime(600, t + i + 1); }
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 3);
+  playing = o;
+  o.onended = () => { if (playing === o) playing = null; };
+}
+function stopSiren() {
+  playing.stop();
+  playing = null;
+  clearInterval(timer);
+  chat.textContent = "";
 }
 const pic = document.getElementById("pic");
 pic.onclick = () => { pic.hidden = true; };
 const demos = {
   hello: () => type(tr("Доброго дня! Патрульна поліція, ваші документи, будь ласка.")),
   code: () => { pic.hidden = !pic.hidden; },
-  sound: () => { type("🔊 " + tr("Грає сирена…")); try { siren(); } catch (e) {} },
+  sound: () => { if (playing) return stopSiren(); type("🔊 " + tr("Грає сирена…")); try { siren(); } catch (e) {} },
   auto: () => { type("прв ␣"); const first = timer; setTimeout(() => { if (timer === first) type(tr("Доброго дня! Патрульна поліція, ваші документи, будь ласка.")); }, 900); }
 };
 const HOW = {"hello": "Як це працює: ти натискаєш F6, а BinderBOT відкриває чат, друкує заготовлену фразу й натискає Enter.", "code": "Як це працює: додаєш у бінд посилання на картинку, і клавіша показує її поверх гри. Повторне натискання ховає. Позицію, розмір і прозорість можна налаштувати.", "sound": "Як це працює: перетягуєш звуковий файл у бінд, і він грає по клавіші. В одному бінді може бути один звук.", "auto": "Як це працює: набираєш коротке скорочення й натискаєш пробіл, а програма замінює його на повну фразу."};
