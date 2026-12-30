@@ -112,11 +112,14 @@ body{background:var(--bg);position:relative}
 #list{max-width:560px;margin-top:22px;display:grid;gap:12px}
 .item{border:1px solid var(--edge);border-radius:18px;padding:14px 16px;background:var(--glass);box-shadow:inset 0 1px 1px var(--shine),0 6px 18px #0002;overflow-wrap:anywhere;white-space:pre-line}
 .item b{display:block}
+.page select,.page .ticket input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--acc);background:var(--bg);color:var(--fg);font:inherit;margin:8px 0}
+.help{max-width:560px}#tickets{display:grid;gap:14px;margin-top:22px}
+.ticket p{margin:8px 0;white-space:pre-line}
 </style>
 </head>
 <body>
 <div class="drops" aria-hidden="true"><i class="" style="--s:96px;--x:-4%;--y:13%;--r:-18deg;animation-delay:-0s">F6</i><i class="dk" style="--s:70px;--x:84%;--y:9%;--r:14deg;animation-delay:-3s">Esc</i><i class="" style="--s:62px;--x:72%;--y:30%;--r:-9deg;animation-delay:-6s">W</i><i class="dk" style="--s:64px;--w:140px;--x:-6%;--y:52%;--r:12deg;animation-delay:-2s">Enter</i><i class="" style="--s:110px;--x:80%;--y:62%;--r:20deg;animation-delay:-5s">F9</i><i class="" style="--s:58px;--w:96px;--x:8%;--y:82%;--r:-14deg;animation-delay:-7s">Ctrl</i><i class="dk" style="--s:48px;--x:44%;--y:91%;--r:24deg;animation-delay:-1s">A</i><i class="dk" style="--s:66px;--x:60%;--y:3%;--r:-22deg;animation-delay:-4s">⇧</i></div>
-<div class="top"><header><a class="brand" href="#home"><span class="logo" aria-hidden="true">⌨</span><span><strong>BinderBOT</strong><small>Біндер для рольової гри</small></span></a><span class="lang"><button type="button" id="langBtn" aria-expanded="false" aria-controls="langMenu"></button><span id="langMenu" hidden><button type="button" data-lang="uk">Українська</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="be">Беларуская</button><button type="button" data-lang="en">English</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button></span></span><button type="button" id="theme"></button><button type="button" id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></header><nav id="nav"><a href="#home">Головна</a><a href="#start">Як почати</a><a href="#news">Telegram-канал</a><a href="#feedback">Відгуки та ідеї</a><a href="#support">Підтримка</a><a href="#account">Акаунт</a></nav></div>
+<div class="top"><header><a class="brand" href="#home"><span class="logo" aria-hidden="true">⌨</span><span><strong>BinderBOT</strong><small>Біндер для рольової гри</small></span></a><span class="lang"><button type="button" id="langBtn" aria-expanded="false" aria-controls="langMenu"></button><span id="langMenu" hidden><button type="button" data-lang="uk">Українська</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="be">Беларуская</button><button type="button" data-lang="en">English</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button></span></span><button type="button" id="theme"></button><button type="button" id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></header><nav id="nav"><a href="#home">Головна</a><a href="#start">Як почати</a><a href="#news">Telegram-канал</a><a href="#feedback">Відгуки та ідеї</a><a href="#help">Допомога</a><a href="#support">Підтримка</a><a href="#account">Акаунт</a></nav></div>
 <main>
 <section class="page" id="home">
 <section class="hero">
@@ -194,6 +197,17 @@ body{background:var(--bg);position:relative}
 </div>
 
 </section>
+<section class="page" id="help">
+<h2>Допомога</h2>
+<div class="help">
+ <p>Увійди в акаунт і опиши проблему. Відповідь з’явиться тут.</p>
+ <select id="topic" aria-label="Topic"><option value="bug">Помилка в програмі</option><option value="bind">Допомога з біндами</option><option value="acc">Акаунт</option><option value="other">Інше</option></select>
+ <textarea id="question" rows="4" maxlength="1000" aria-label="Text"></textarea>
+ <button type="button" class="btn" id="ask">Надіслати</button>
+ <p id="helpStatus" role="status"></p>
+ <div id="tickets"></div>
+</div>
+</section>
 <section class="page" id="support">
 <h2>Підтримка</h2>
 <details>
@@ -245,6 +259,8 @@ const EXTRA={"uk": ["Головна", "Акаунт", "Біндер для ро�
 for (const l in EXTRA) EXTRA[l].forEach((v, i) => I18N[l][EXTRA.uk[i]] = v);
 const FB={"uk": ["Увійди в акаунт і напиши відгук або ідею. Їх бачитимуть усі відвідувачі сайту.", "Опублікувати", "Твоє ім’я", "Напиши текст тут", "Спершу увійди в акаунт.", "Підтверди пошту за посиланням із листа.", "Впиши ім’я й текст.", "Опубліковано.", "Поки що тут порожньо.", "Не вдалося завантажити відгуки."], "ru": ["Войди в аккаунт и напиши отзыв или идею. Их увидят все посетители сайта.", "Опубликовать", "Твоё имя", "Напиши текст здесь", "Сначала войди в аккаунт.", "Подтверди почту по ссылке из письма.", "Впиши имя и текст.", "Опубликовано.", "Пока здесь пусто.", "Не удалось загрузить отзывы."], "be": ["Увайдзі ў акаўнт і напішы водгук або ідэю. Іх убачаць усе наведвальнікі сайта.", "Апублікаваць", "Тваё імя", "Напішы тэкст тут", "Спачатку ўвайдзі ў акаўнт.", "Пацвердзі пошту па спасылцы з ліста.", "Упішы імя і тэкст.", "Апублікавана.", "Пакуль тут пуста.", "Не ўдалося загрузіць водгукі."], "en": ["Sign in and write a review or an idea. All visitors will see it.", "Publish", "Your name", "Write your text here", "Sign in first.", "Confirm your email using the link we sent.", "Enter your name and text.", "Published.", "Nothing here yet.", "Could not load reviews."], "fr": ["Connecte-toi et écris un avis ou une idée. Tous les visiteurs le verront.", "Publier", "Ton nom", "Écris ton texte ici", "Connecte-toi d’abord.", "Confirme ton e-mail avec le lien reçu.", "Saisis ton nom et ton texte.", "Publié.", "Rien pour le moment.", "Impossible de charger les avis."], "es": ["Inicia sesión y escribe una reseña o una idea. La verán todos los visitantes.", "Publicar", "Tu nombre", "Escribe tu texto aquí", "Primero inicia sesión.", "Confirma tu correo con el enlace que enviamos.", "Escribe tu nombre y el texto.", "Publicado.", "Aún no hay nada.", "No se pudieron cargar las reseñas."]};
 for (const l in FB) FB[l].forEach((v, i) => I18N[l][FB.uk[i]] = v);
+const HELP={"uk": ["Допомога", "Увійди в акаунт і опиши проблему. Відповідь з’явиться тут.", "Помилка в програмі", "Допомога з біндами", "Інше", "Надіслати", "Нове", "Є відповідь", "Закрито", "Ти", "Підтримка BinderBOT", "Закрити звернення", "Твоє повідомлення", "Надіслано.", "Напиши текст."], "ru": ["Помощь", "Войди в аккаунт и опиши проблему. Ответ появится здесь.", "Ошибка в программе", "Помощь с биндами", "Другое", "Отправить", "Новое", "Есть ответ", "Закрыто", "Ты", "Поддержка BinderBOT", "Закрыть обращение", "Твоё сообщение", "Отправлено.", "Напиши текст."], "be": ["Дапамога", "Увайдзі ў акаўнт і апішы праблему. Адказ з’явіцца тут.", "Памылка ў праграме", "Дапамога з біндамі", "Іншае", "Даслаць", "Новае", "Ёсць адказ", "Закрыта", "Ты", "Падтрымка BinderBOT", "Закрыць зварот", "Тваё паведамленне", "Даслана.", "Напішы тэкст."], "en": ["Help", "Sign in and describe the problem. The reply will appear here.", "Program bug", "Help with binds", "Other", "Send", "New", "Answered", "Closed", "You", "BinderBOT support", "Close ticket", "Your message", "Sent.", "Write some text."], "fr": ["Aide", "Connecte-toi et décris le problème. La réponse apparaîtra ici.", "Bug du programme", "Aide avec les binds", "Autre", "Envoyer", "Nouveau", "Répondu", "Fermé", "Toi", "Support BinderBOT", "Fermer la demande", "Ton message", "Envoyé.", "Écris un texte."], "es": ["Ayuda", "Inicia sesión y describe el problema. La respuesta aparecerá aquí.", "Error del programa", "Ayuda con binds", "Otro", "Enviar", "Nuevo", "Respondido", "Cerrado", "Tú", "Soporte de BinderBOT", "Cerrar consulta", "Tu mensaje", "Enviado.", "Escribe un texto."]};
+for (const l in HELP) HELP[l].forEach((v, i) => I18N[l][HELP.uk[i]] = v);
 const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), items = [...menu.children];
 function openMenu(on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on); }
 let lang = "uk";
@@ -296,7 +312,7 @@ paint();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, query, orderBy, limit, onSnapshot, serverTimestamp, addDoc, updateDoc, where, arrayUnion } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Цей конфіг не є секретом: доступ захищають правила Firebase
 const app = initializeApp({
@@ -389,7 +405,81 @@ el("send").onclick = async () => {
   } catch (e) { console.warn(e.code); tell("Щось пішло не так. Спробуй ще раз."); }
   el("send").disabled = false;
 };
+
+const ADMIN = "yFmAzZQu05WIjbxhYNAspCJtwgF3";
+const TOPIC = { bug: "Помилка в програмі", bind: "Допомога з біндами", acc: "Акаунт", other: "Інше" };
+const STATE = { new: "Нове", answered: "Є відповідь", closed: "Закрито" };
+let tickets = [], stop = null, helpNote = "", drafts = {};
+function inform(key) { helpNote = key; el("helpStatus").textContent = key ? tr(key) : ""; }
+function make(tag, text, cls) { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; }
+async function guard(task) {
+  try { await task(); }
+  catch (e) { console.warn(e.code); inform("Щось пішло не так. Спробуй ще раз."); }
+}
+function showTickets() {
+  el("question").placeholder = tr("Напиши текст тут");
+  inform(helpNote);
+  const box = el("tickets"), me = auth.currentUser;
+  box.textContent = "";
+  if (!me) return;
+  const admin = me.uid === ADMIN;
+  tickets.forEach(t => {
+    const card = make("div", "", "item ticket");
+    card.append(make("b", tr(TOPIC[t.topic]) + " · " + tr(STATE[t.status]) + (admin ? " · " + t.email : "")));
+    t.msgs.forEach(m => card.append(make("p", tr(m.from === "admin" ? "Підтримка BinderBOT" : admin ? t.email : "Ти") + ": " + m.text)));
+    if (t.status !== "closed") {
+      const input = make("input", ""), send = make("button", tr("Надіслати"), "btn");
+      input.maxLength = 1000; input.value = drafts[t.id] || "";
+      input.placeholder = tr("Твоє повідомлення");
+      input.oninput = () => drafts[t.id] = input.value;
+      send.type = "button";
+      send.onclick = () => guard(async () => {
+        const text = input.value.trim();
+        if (!text) return inform("Напиши текст.");
+        delete drafts[t.id];
+        await updateDoc(doc(db, "tickets", t.id), { msgs: arrayUnion({ from: admin ? "admin" : "user", text, n: t.msgs.length }), status: admin ? "answered" : "new", at: serverTimestamp() });
+      });
+      card.append(input, send);
+      if (admin) {
+        const close = make("button", tr("Закрити звернення"), "btn alt");
+        close.type = "button";
+        close.onclick = () => guard(() => updateDoc(doc(db, "tickets", t.id), { status: "closed", at: serverTimestamp() }));
+        card.append(close);
+      }
+    }
+    box.append(card);
+  });
+}
+onAuthStateChanged(auth, user => {
+  if (stop) stop();
+  stop = null; tickets = []; drafts = {}; helpNote = "";
+  showTickets();
+  if (!user) return;
+  const all = collection(db, "tickets");
+  stop = onSnapshot(user.uid === ADMIN ? query(all, orderBy("at", "desc"), limit(100)) : query(all, where("uid", "==", user.uid)), snap => {
+    tickets = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).sort((a, b) => b.at.toMillis() - a.at.toMillis());
+    showTickets();
+  }, e => { console.warn(e.code); inform("Щось пішло не так. Спробуй ще раз."); });
+});
+document.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(showTickets); });
+showTickets();
+el("ask").onclick = () => guard(async () => {
+  const user = auth.currentUser, text = el("question").value.trim();
+  if (!user) return inform("Спершу увійди в акаунт.");
+  if (!text) return inform("Напиши текст.");
+  await user.reload();
+  if (!user.emailVerified) return inform("Підтверди пошту за посиланням із листа.");
+  await user.getIdToken(true);
+  el("ask").disabled = true;
+  try {
+    await addDoc(collection(db, "tickets"), { uid: user.uid, email: user.email, topic: el("topic").value, status: "new", msgs: [{ from: "user", text, n: 0 }], at: serverTimestamp() });
+    el("question").value = "";
+    inform("Надіслано.");
+  } finally { el("ask").disabled = false; }
+});
 </script>
 </body>
+</html>
+
 </html>
 
