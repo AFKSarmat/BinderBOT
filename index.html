@@ -218,6 +218,8 @@ header #nav{order:10;width:100%;padding:6px 0 0!important;margin:0}
 #shots:not(.closed) .shot{animation:pop .45s backwards}
 #shots .shot:nth-child(2){animation-delay:.05s}#shots .shot:nth-child(3){animation-delay:.1s}#shots .shot:nth-child(4){animation-delay:.15s}#shots .shot:nth-child(5){animation-delay:.2s}#shots .shot:nth-child(6){animation-delay:.25s}
 #more{display:block;margin:14px auto 0}
+.files{display:block;margin:8px 0;font-size:14px}.files input,.ticket input[type=file]{display:block;margin:6px 0;max-width:100%;color:var(--fg)}
+.attached{display:block;max-width:100%;max-height:360px;margin:8px 0;border-radius:12px}
 </style>
 </head>
 <body>
@@ -290,6 +292,7 @@ header #nav{order:10;width:100%;padding:6px 0 0!important;margin:0}
  <label><input type="radio" name="kind" value="Ідея"> <span>Ідея</span></label>
  <input type="text" id="nick" maxlength="30" aria-label="Name">
  <textarea id="msg" rows="4" maxlength="1000" aria-label="Text"></textarea>
+ <label class="files"><span>Фото: до 3, кожне до 5 МБ</span><input type="file" id="fbFiles" multiple accept=".png,.jpg,.jpeg,.gif,.webp"></label>
  <button type="button" class="btn" id="send">Опублікувати</button>
  <p id="status" role="status"></p>
  <div id="list"></div>
@@ -321,6 +324,7 @@ header #nav{order:10;width:100%;padding:6px 0 0!important;margin:0}
  <p>Увійди в акаунт і опиши проблему. Відповідь з’явиться тут.</p>
  <select id="topic" aria-label="Topic"><option value="bug">Помилка в програмі</option><option value="bind">Допомога з біндами</option><option value="acc">Акаунт</option><option value="other">Інше</option></select>
  <textarea id="question" rows="4" maxlength="1000" aria-label="Text"></textarea>
+ <label class="files"><span>Файли: до 3, кожен до 5 МБ</span><input type="file" id="askFiles" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.mp4,.webm,.mov,.mp3,.wav,.ogg,.txt,.log,.json,.bb,.pdf"></label>
  <button type="button" class="btn" id="ask">Надіслати</button>
  <p id="helpStatus" role="status"></p>
  <div id="tickets"></div>
@@ -340,6 +344,7 @@ header #nav{order:10;width:100%;padding:6px 0 0!important;margin:0}
 <p>Опубліковані ім’я, текст, тип і час <b>бачать усі відвідувачі</b>. Разом із записом зберігається технічний ідентифікатор акаунта, який теж може бути доступний публічно. Не пиши у відгуку особисті дані.</p>
 <h3>Звернення в «Допомозі»</h3>
 <p>Ми зберігаємо пошту, тему, повідомлення, час і стан звернення, щоб відповісти. Їх бачиш ти та адміністратор проєкту. Архівовані звернення бачить лише адміністратор. Не надсилай паролі, банківські дані чи документи.</p>
+<p>До відгуків можна додати фото, а до звернень також інші файли. Вони зберігаються в Google Firebase. Фото у відгуках бачать усі, файли звернень: автор і адміністратор.</p>
 <h3>Програма BinderBOT</h3>
 <ul><li><b>Клавіатура.</b> Щоб спрацьовували бінди й автозаміна, програма читає натискання клавіш, зокрема в інших вікнах. Для автозаміни вона тримає в пам’яті не більше 40 останніх символів. Набраний текст не записується в лог і нам не надсилається.</li>
 <li><b>Файли на твоєму комп’ютері.</b> Бінди, профілі, налаштування, статистика, звуки, скріншоти та лог зберігаються в папці програми. Лог містить назви біндів і звукових файлів та опис помилок. Ми отримуємо ці файли, лише якщо ти сам їх надішлеш.</li>
@@ -372,8 +377,12 @@ header #nav{order:10;width:100%;padding:6px 0 0!important;margin:0}
 <footer><div><strong>BinderBOT</strong> beta · by AFKSarmat</div><div><a href="https://t.me/+GaYLmlkp605mOWU6">Telegram</a><a href="#support">Підтримати проєкт</a><a href="#privacy">Політика конфіденційності</a></div></footer>
 <script>
 const REPO = "AFKSarmat/BinderBOT";
-fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(r => {
+fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(async r => {
   if (!r.ok) return;
+  const assets = (await r.json()).assets || [];
+  const file = assets.find(a => /\.exe$/i.test(a.name)) || assets.find(a => /\.zip$/i.test(a.name));
+  if (!file) return;
+  document.getElementById("get").href = file.browser_download_url;
   document.getElementById("dl").hidden = true;
   document.getElementById("get").hidden = false;
 }).catch(() => {});
@@ -433,6 +442,8 @@ const GAL={"uk": ["Як це виглядає", "Оверлей і картин�
 for (const l in GAL) GAL[l].forEach((v, i) => I18N[l][GAL.uk[i]] = v);
 const G2={"uk": ["Оверлей і картинка поверх гри: працює навіть у Roblox", "Показати всі фото", "Згорнути"], "en": ["Overlay and picture over the game: works even in Roblox", "Show all screenshots", "Collapse"], "fr": ["Overlay et image par-dessus le jeu : fonctionne même dans Roblox", "Voir toutes les captures", "Réduire"], "es": ["Superposición e imagen sobre el juego: funciona incluso en Roblox", "Ver todas las capturas", "Contraer"], "pl": ["Nakładka i obrazek nad grą: działa nawet w Roblox", "Pokaż wszystkie zrzuty", "Zwiń"], "ru": ["Оверлей и картинка поверх игры: работает даже в Roblox", "Показать все фото", "Свернуть"], "be": ["Аверлэй і карцінка па-над гульнёй: працуе нават у Roblox", "Паказаць усе фота", "Згарнуць"], "de": ["Overlay und Bild über dem Spiel: funktioniert sogar in Roblox", "Alle Screenshots zeigen", "Einklappen"]};
 for (const l in G2) G2[l].forEach((v, i) => I18N[l][G2.uk[i]] = v);
+const FL={"uk": ["Файли: до 3, кожен до 5 МБ", "Фото: до 3, кожне до 5 МБ", "Такий тип файлу не можна надіслати.", "Забагато файлів або файл більший за 5 МБ."], "en": ["Files: up to 3, 5 MB each", "Photos: up to 3, 5 MB each", "This file type is not allowed.", "Too many files or a file over 5 MB."], "fr": ["Fichiers : 3 max, 5 Mo chacun", "Photos : 3 max, 5 Mo chacune", "Ce type de fichier n’est pas autorisé.", "Trop de fichiers ou un fichier de plus de 5 Mo."], "es": ["Archivos: máx. 3, 5 MB cada uno", "Fotos: máx. 3, 5 MB cada una", "Este tipo de archivo no se permite.", "Demasiados archivos o uno de más de 5 MB."], "pl": ["Pliki: do 3, po 5 MB", "Zdjęcia: do 3, po 5 MB", "Tego typu pliku nie można wysłać.", "Za dużo plików lub plik większy niż 5 MB."], "ru": ["Файлы: до 3, каждый до 5 МБ", "Фото: до 3, каждое до 5 МБ", "Такой тип файла нельзя отправить.", "Слишком много файлов или файл больше 5 МБ."], "be": ["Файлы: да 3, кожны да 5 МБ", "Фота: да 3, кожнае да 5 МБ", "Такі тып файла нельга даслаць.", "Зашмат файлаў або файл большы за 5 МБ."], "de": ["Dateien: max. 3, je 5 MB", "Fotos: max. 3, je 5 MB", "Dieser Dateityp ist nicht erlaubt.", "Zu viele Dateien oder eine Datei über 5 MB."]};
+for (const l in FL) FL[l].forEach((v, i) => I18N[l][FL.uk[i]] = v);
 const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), items = [...menu.children];
 function openMenu(on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on); }
 let lang = "uk";
@@ -651,7 +662,7 @@ paint();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, query, orderBy, limit, onSnapshot, serverTimestamp, deleteDoc, addDoc, updateDoc, where, arrayUnion } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, query, orderBy, limit, onSnapshot, serverTimestamp, getDoc, Bytes, deleteDoc, addDoc, updateDoc, where, arrayUnion } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Цей конфіг не є секретом: доступ захищають правила Firebase
 const app = initializeApp({
@@ -674,6 +685,73 @@ const ERRORS = {
   "auth/weak-password": "Пароль занадто слабкий.", "auth/password-does-not-meet-requirements": "Пароль занадто слабкий.",
   "auth/too-many-requests": "Забагато спроб. Спробуй пізніше."
 };
+
+const IMG = "png|jpg|jpeg|gif|webp", DOCS = IMG + "|mp4|webm|mov|mp3|wav|ogg|txt|log|json|bb|pdf";
+const CHUNK = 700 * 1024, MAXSIZE = 5 * 1024 * 1024;
+const ext = name => name.split(".").pop().toLowerCase();
+function checkFiles(input, types) {
+  const files = [...input.files];
+  if (files.length > 3 || files.some(f => f.size > MAXSIZE || !f.size)) return { error: "Забагато файлів або файл більший за 5 МБ." };
+  if (files.some(f => !types.split("|").includes(ext(f.name)))) return { error: "Такий тип файлу не можна надіслати." };
+  return { files };
+}
+async function upload(parent, files) {
+  const metas = [];
+  for (const f of files) {
+    const id = doc(collection(db, "tickets")).id, parts = Math.ceil(f.size / CHUNK);
+    for (let i = 0; i < parts; i++) {
+      const data = Bytes.fromUint8Array(new Uint8Array(await f.slice(i * CHUNK, (i + 1) * CHUNK).arrayBuffer()));
+      await setDoc(doc(db, ...parent, "parts", id + "_" + i), { uid: auth.currentUser.uid, data });
+    }
+    metas.push({ id, name: f.name.slice(-80), size: f.size, parts });
+  }
+  return metas;
+}
+async function removeFiles(parent, metas) {
+  for (const m of metas || [])
+    for (let i = 0; i < m.parts; i++) await deleteDoc(doc(db, ...parent, "parts", m.id + "_" + i));
+}
+const loaded = new Map();
+async function fileUrl(parent, m) {
+  if (!loaded.has(m.id)) {
+    const chunks = [];
+    for (let i = 0; i < Math.min(m.parts, 8); i++) chunks.push((await getDoc(doc(db, ...parent, "parts", m.id + "_" + i))).data().data.toUint8Array());
+    const e = ext(m.name);
+    const type = IMG.split("|").includes(e) ? "image/" + (e === "jpg" ? "jpeg" : e) : "application/octet-stream";
+    loaded.set(m.id, URL.createObjectURL(new Blob(chunks, { type })));
+  }
+  return loaded.get(m.id);
+}
+function fileList(parent, metas) {
+  const box = document.createElement("div");
+  (metas || []).slice(0, 3).forEach(m => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn alt";
+    b.textContent = "📎 " + m.name + " · " + Math.ceil(m.size / 1024) + " KB";
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const url = await fileUrl(parent, m);
+        if (IMG.split("|").includes(ext(m.name))) {
+          const img = document.createElement("img");
+          img.src = url; img.alt = m.name; img.className = "attached";
+          b.replaceWith(img);
+          return;
+        }
+        const a = document.createElement("a");
+        a.href = url; a.download = m.name; a.click();
+      } catch (e) { console.warn(e.code); alert(tr("Щось пішло не так. Спробуй ще раз.")); }
+      b.disabled = false;
+    };
+    box.append(b);
+  });
+  return box;
+}
+function fileInput(types) {
+  const i = document.createElement("input");
+  i.type = "file"; i.multiple = true; i.accept = types.split("|").map(t => "." + t).join(",");
+  return i;
+}
 let busy = false;
 let posts = null, failed = false, note = "";
 async function attempt(task) {
@@ -745,10 +823,10 @@ function draw() {
     item.className = "item";
     head.textContent = p.name + " · " + tr(p.kind === "idea" ? "Ідея" : "Відгук");
     body.textContent = p.text;
-    item.append(head, body);
+    item.append(head, body, fileList(["feedback", p.id], p.files));
     const me = auth.currentUser;
     if (me && (me.uid === p.uid || me.uid === ADMIN)) {
-      item.append(document.createElement("br"), button("Видалити", "Видалити цей запис?", () => deleteDoc(doc(db, "feedback", p.id))));
+      item.append(document.createElement("br"), button("Видалити", "Видалити цей запис?", async () => { await removeFiles(["feedback", p.id], p.files); await deleteDoc(doc(db, "feedback", p.id)); }));
     }
     list.append(item);
   });
@@ -770,9 +848,16 @@ el("send").onclick = async () => {
     else {
       await user.getIdToken(true);
       const kind = document.querySelector("input[name=kind]:checked").value === "Ідея" ? "idea" : "review";
-      await setDoc(doc(db, "feedback", user.uid + "_" + kind), { uid: user.uid, name, kind, text, at: serverTimestamp() });
-      el("msg").value = "";
-      tell("Опубліковано.");
+      const id = user.uid + "_" + kind, picked = checkFiles(el("fbFiles"), IMG);
+      if (picked.error) tell(picked.error);
+      else {
+        const old = (await getDoc(doc(db, "feedback", id))).data();
+        const files = await upload(["feedback", id], picked.files);
+        await setDoc(doc(db, "feedback", id), { uid: user.uid, name, kind, text, files, at: serverTimestamp() });
+        await removeFiles(["feedback", id], old && old.files);
+        el("fbFiles").value = el("msg").value = "";
+        tell("Опубліковано.");
+      }
     }
   } catch (e) { console.warn(e.code); tell("Щось пішло не так. Спробуй ще раз."); }
   el("send").disabled = false;
@@ -797,7 +882,7 @@ function showTickets() {
   tickets.forEach(t => {
     const card = make("div", "", "item ticket");
     card.append(make("b", tr(TOPIC[t.topic]) + " · " + tr(STATE[t.status]) + (admin ? " · " + t.email : "")));
-    t.msgs.forEach(m => card.append(make("p", tr(m.from === "admin" ? "Підтримка BinderBOT" : admin ? t.email : "Ти") + ": " + m.text)));
+    t.msgs.forEach(m => card.append(make("p", tr(m.from === "admin" ? "Підтримка BinderBOT" : admin ? t.email : "Ти") + ": " + m.text), fileList(["tickets", t.id], m.files)));
     if (t.status !== "closed" && t.status !== "archived") {
       const input = make("input", ""), send = make("button", tr("Надіслати"), "btn");
       input.maxLength = 1000; input.value = drafts[t.id] || "";
@@ -807,10 +892,15 @@ function showTickets() {
       send.onclick = () => guard(async () => {
         const text = input.value.trim();
         if (!text) return inform("Напиши текст.");
-        delete drafts[t.id];
-        await updateDoc(doc(db, "tickets", t.id), { msgs: arrayUnion({ from: admin ? "admin" : "user", text, n: t.msgs.length }), status: admin ? "answered" : "new", at: serverTimestamp() });
+        const picked = checkFiles(pick, DOCS);
+        if (picked.error) return inform(picked.error);
+        send.disabled = true;
+        const files = await upload(["tickets", t.id], picked.files);
+        delete drafts[t.id]; delete drafts[t.id + ":f"];
+        await updateDoc(doc(db, "tickets", t.id), { msgs: arrayUnion({ from: admin ? "admin" : "user", text, n: t.msgs.length, files }), status: admin ? "answered" : "new", at: serverTimestamp() });
       });
-      card.append(input, send);
+      const pick = drafts[t.id + ":f"] || (drafts[t.id + ":f"] = fileInput(DOCS));
+      card.append(input, pick, send);
       if (admin) {
         const close = make("button", tr("Закрити звернення"), "btn alt");
         close.type = "button";
@@ -819,7 +909,7 @@ function showTickets() {
       }
     }
     if (t.status !== "archived") card.append(button("Архівувати", "Архівувати звернення? Воно стане недоступним.", () => updateDoc(doc(db, "tickets", t.id), { status: "archived", at: serverTimestamp() })));
-    else card.append(button("Видалити", "Видалити цей запис?", () => deleteDoc(doc(db, "tickets", t.id))));
+    else card.append(button("Видалити", "Видалити цей запис?", async () => { await removeFiles(["tickets", t.id], t.msgs.flatMap(m => m.files || [])); await deleteDoc(doc(db, "tickets", t.id)); }));
     box.append(card);
   });
 }
@@ -845,7 +935,12 @@ el("ask").onclick = () => guard(async () => {
   await user.getIdToken(true);
   el("ask").disabled = true;
   try {
-    await addDoc(collection(db, "tickets"), { uid: user.uid, email: user.email, topic: el("topic").value, status: "new", msgs: [{ from: "user", text, n: 0 }], at: serverTimestamp() });
+    const picked = checkFiles(el("askFiles"), DOCS);
+    if (picked.error) return inform(picked.error);
+    const ref = doc(collection(db, "tickets"));
+    const files = await upload(["tickets", ref.id], picked.files);
+    await setDoc(ref, { uid: user.uid, email: user.email, topic: el("topic").value, status: "new", msgs: [{ from: "user", text, n: 0, files }], at: serverTimestamp() });
+    el("askFiles").value = "";
     el("question").value = "";
     inform("Надіслано.");
   } finally { el("ask").disabled = false; }
