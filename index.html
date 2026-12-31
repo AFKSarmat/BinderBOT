@@ -196,6 +196,9 @@ header #nav{order:10;width:100%;padding:6px 0 0!important;margin:0}
 #ny[open]{animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
 #ny .big{font-size:54px}
 #ny{position:fixed;inset:0;margin:auto;width:min(420px,90vw);height:fit-content}
+#ny .btn{margin-top:22px}
+#ny .garland{top:0;left:14px;right:14px}
+#ny .big{margin-top:10px}
 </style>
 </head>
 <body>
@@ -560,7 +563,7 @@ paint();
   addEventListener("hashchange", () => show(false));
 })();
 </script>
-<dialog id="ny"><div class="big" aria-hidden="true">🎉🎄✨</div><h2></h2><p></p><button type="button" class="btn"></button></dialog>
+<dialog id="ny"><div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="big" aria-hidden="true">🎉🎄✨</div><h2></h2><p></p><button type="button" class="btn"></button></dialog>
 <script>
 (() => {
   const target = new Date(2027, 0, 1).getTime(), end = new Date(2027, 0, 8).getTime();
