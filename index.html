@@ -323,7 +323,18 @@ header #nav{order:10;width:100%;padding:6px 0 0!important;margin:0}
    <button type="button" class="btn alt" id="roblox" hidden>Увійти через Roblox</button>
   <button type="button" class="link" id="reset">Забув пароль</button>
  </form>
- <div id="user" hidden><p><span>Ти увійшов як</span> <b id="who"></b></p><label for="newnick">Нік</label><input id="newnick" type="text" maxlength="30"><button type="button" class="btn" id="saveNick">Зберегти нік</button> <button type="button" class="btn alt" id="out">Вийти</button></div>
+ <div id="user" hidden><p><span>Ти увійшов як</span> <b id="who"></b></p><label for="newnick">Нік</label><input id="newnick" type="text" maxlength="30"><button type="button" class="btn" id="saveNick">Зберегти нік</button> <div id="links"><h3>Способи входу</h3>
+   <button type="button" class="btn alt" id="linkGoogle">Прив’язати Google</button>
+   <button type="button" class="btn alt" id="unlinkGoogle">Відв’язати Google</button>
+   <button type="button" class="btn alt" id="link-discord" hidden>Прив’язати Discord</button>
+   <button type="button" class="btn alt" id="unlink-discord" hidden>Відв’язати Discord</button>
+   <button type="button" class="btn alt" id="link-roblox" hidden>Прив’язати Roblox</button>
+   <button type="button" class="btn alt" id="unlink-roblox" hidden>Відв’язати Roblox</button>
+   <div id="linkMail"><label for="linkEmail">Пошта</label><input id="linkEmail" type="email" autocomplete="email">
+    <label for="linkPass">Пароль (щонайменше 6 символів)</label><input id="linkPass" type="password" autocomplete="new-password" minlength="6">
+    <button type="button" class="btn alt" id="linkPassword">Додати вхід за поштою</button></div>
+  </div>
+  <button type="button" class="btn alt" id="out">Вийти</button></div>
  <p id="authStatus" role="status"></p>
  <p><a href="#privacy">Політика конфіденційності</a></p>
 </div>
@@ -472,6 +483,10 @@ for (const l in INS) INS[l].forEach((v, i) => I18N[l][INS.uk[i]] = v);
 const btn = document.getElementById("langBtn"), menu = document.getElementById("langMenu"), items = [...menu.children];
 function openMenu(on) { menu.hidden = !on; btn.setAttribute("aria-expanded", on); }
 let lang = "uk";
+const LINK={"uk": ["Способи входу", "Прив’язати Google", "Відв’язати Google", "Додати вхід за поштою", "Пошту прив’язано. Перевір лист для підтвердження.", "Google прив’язано.", "Google відв’язано.", "Цей Google уже належить іншому акаунту.", "Ця пошта вже зайнята іншим акаунтом.", "Вийди, увійди ще раз і повтори."], "en": ["Sign-in methods", "Link Google", "Unlink Google", "Add email sign-in", "Email linked. Check your inbox to confirm it.", "Google linked.", "Google unlinked.", "This Google account already belongs to another account.", "This email is already used by another account.", "Sign out, sign in again and retry."], "fr": ["Méthodes de connexion", "Associer Google", "Dissocier Google", "Ajouter la connexion par e-mail", "E-mail associé. Confirme-le via le message reçu.", "Google associé.", "Google dissocié.", "Ce compte Google appartient déjà à un autre compte.", "Cet e-mail est déjà utilisé par un autre compte.", "Déconnecte-toi, reconnecte-toi et réessaie."], "es": ["Métodos de acceso", "Vincular Google", "Desvincular Google", "Añadir acceso por correo", "Correo vinculado. Confírmalo desde tu bandeja.", "Google vinculado.", "Google desvinculado.", "Este Google ya pertenece a otra cuenta.", "Este correo ya lo usa otra cuenta.", "Cierra sesión, vuelve a entrar e inténtalo de nuevo."], "pl": ["Sposoby logowania", "Połącz Google", "Odłącz Google", "Dodaj logowanie e-mailem", "E-mail połączony. Potwierdź go w wiadomości.", "Google połączono.", "Google odłączono.", "To konto Google należy już do innego konta.", "Ten e-mail jest już używany przez inne konto.", "Wyloguj się, zaloguj ponownie i spróbuj jeszcze raz."], "ru": ["Способы входа", "Привязать Google", "Отвязать Google", "Добавить вход по почте", "Почта привязана. Подтверди её по письму.", "Google привязан.", "Google отвязан.", "Этот Google уже принадлежит другому аккаунту.", "Эта почта уже занята другим аккаунтом.", "Выйди, войди снова и повтори."], "be": ["Спосабы ўваходу", "Прывязаць Google", "Адвязаць Google", "Дадаць уваход па пошце", "Пошта прывязана. Пацвердзі яе праз ліст.", "Google прывязаны.", "Google адвязаны.", "Гэты Google ужо належыць іншаму акаўнту.", "Гэтая пошта ўжо занятая іншым акаўнтам.", "Выйдзі, увайдзі зноў і паўтары."], "de": ["Anmeldemethoden", "Google verknüpfen", "Google trennen", "E-Mail-Anmeldung hinzufügen", "E-Mail verknüpft. Bestätige sie über die Nachricht.", "Google verknüpft.", "Google getrennt.", "Dieses Google-Konto gehört bereits zu einem anderen Konto.", "Diese E-Mail wird schon von einem anderen Konto verwendet.", "Melde dich ab, wieder an und versuche es erneut."]};
+for (const l in LINK) LINK[l].forEach((v, i) => I18N[l][LINK.uk[i]] = v);
+const LINK2={"uk": ["Прив’язати Discord", "Відв’язати Discord", "Прив’язати Roblox", "Відв’язати Roblox", "Прив’язано.", "Відв’язано.", "Цей профіль уже зайнятий або в акаунті вже є інший.", "Не вдалося прив’язати. Спробуй ще раз."], "en": ["Link Discord", "Unlink Discord", "Link Roblox", "Unlink Roblox", "Linked.", "Unlinked.", "This profile is taken, or the account already has another one.", "Linking failed. Try again."], "fr": ["Associer Discord", "Dissocier Discord", "Associer Roblox", "Dissocier Roblox", "Associé.", "Dissocié.", "Ce profil est déjà pris ou le compte en a déjà un autre.", "Échec de l’association. Réessaie."], "es": ["Vincular Discord", "Desvincular Discord", "Vincular Roblox", "Desvincular Roblox", "Vinculado.", "Desvinculado.", "Este perfil ya está ocupado o la cuenta ya tiene otro.", "No se pudo vincular. Inténtalo de nuevo."], "pl": ["Połącz Discord", "Odłącz Discord", "Połącz Roblox", "Odłącz Roblox", "Połączono.", "Odłączono.", "Ten profil jest zajęty albo konto ma już inny.", "Nie udało się połączyć. Spróbuj ponownie."], "ru": ["Привязать Discord", "Отвязать Discord", "Привязать Roblox", "Отвязать Roblox", "Привязано.", "Отвязано.", "Этот профиль уже занят или в аккаунте уже есть другой.", "Не удалось привязать. Попробуй ещё раз."], "be": ["Прывязаць Discord", "Адвязаць Discord", "Прывязаць Roblox", "Адвязаць Roblox", "Прывязана.", "Адвязана.", "Гэты профіль ужо заняты або ў акаўнце ўжо ёсць іншы.", "Не ўдалося прывязаць. Паспрабуй яшчэ раз."], "de": ["Discord verknüpfen", "Discord trennen", "Roblox verknüpfen", "Roblox trennen", "Verknüpft.", "Getrennt.", "Dieses Profil ist vergeben oder das Konto hat schon ein anderes.", "Verknüpfen fehlgeschlagen. Versuche es erneut."]};
+for (const l in LINK2) LINK2[l].forEach((v, i) => I18N[l][LINK2.uk[i]] = v);
 function tr(k) { return I18N[lang][k] || k; }
 const nodes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 while (walker.nextNode()) { const n = walker.currentNode, k = n.textContent.trim(); if (I18N.uk[k]) nodes.push([n, k]); }
@@ -686,7 +701,7 @@ paint();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile, GoogleAuthProvider, signInWithPopup, getAdditionalUserInfo, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile, GoogleAuthProvider, signInWithPopup, getAdditionalUserInfo, signInWithCustomToken, linkWithPopup, linkWithCredential, EmailAuthProvider, unlink } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, query, orderBy, limit, onSnapshot, serverTimestamp, increment, getDocs, getDoc, Bytes, deleteDoc, addDoc, updateDoc, where, arrayUnion } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Цей конфіг не є секретом: доступ захищають правила Firebase
@@ -708,7 +723,9 @@ const ERRORS = {
   "auth/invalid-credential": "Неправильна пошта або пароль.", "auth/missing-password": "Неправильна пошта або пароль.",
   "auth/email-already-in-use": "Не вдалося створити акаунт. Спробуй увійти або відновити пароль.",
   "auth/weak-password": "Пароль занадто слабкий.", "auth/password-does-not-meet-requirements": "Пароль занадто слабкий.",
-  "auth/too-many-requests": "Забагато спроб. Спробуй пізніше."
+  "auth/too-many-requests": "Забагато спроб. Спробуй пізніше.",
+  "auth/credential-already-in-use": "Цей Google уже належить іншому акаунту.",
+  "auth/requires-recent-login": "Вийди, увійди ще раз і повтори."
 };
 
 const IMG = "png|jpg|jpeg|gif|webp", DOCS = IMG + "|mp4|webm|mov|mp3|wav|ogg|txt|log|json|bb|pdf";
@@ -849,11 +866,81 @@ if (location.hash.startsWith("#ct=")) {
     if (!user.displayName) return "Вхід виконано. Впиши нік і збережи.";
   });
 }
+// Прив'язка способів входу до поточного акаунта (UID не змінюється)
+function showLinks(user) {
+  const ids = user ? user.providerData.map(p => p.providerId) : [];
+  const google = ids.includes("google.com");
+  el("linkGoogle").hidden = google;
+  el("unlinkGoogle").hidden = !google || ids.length < 2;  // останній спосіб входу не прибираємо
+  el("linkMail").hidden = ids.includes("password");
+}
+el("linkGoogle").onclick = () => attempt(async () => {
+  try { await linkWithPopup(auth.currentUser, new GoogleAuthProvider()); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked") return "Браузер заблокував вікно входу. Дозволь спливні вікна й спробуй ще раз.";
+    if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return "";
+    throw e;
+  }
+  showLinks(auth.currentUser);
+  return "Google прив’язано.";
+});
+el("unlinkGoogle").onclick = () => attempt(async () => {
+  await unlink(auth.currentUser, "google.com");
+  showLinks(auth.currentUser);
+  return "Google відв’язано.";
+});
+el("linkPassword").onclick = () => attempt(async () => {
+  const mail = el("linkEmail").value.trim(), word = el("linkPass").value;
+  if (!mail) return "Вкажи правильну пошту.";
+  if (word.length < 6) return "Пароль занадто слабкий.";
+  try { await linkWithCredential(auth.currentUser, EmailAuthProvider.credential(mail, word)); }
+  catch (e) {
+    if (e.code === "auth/email-already-in-use") return "Ця пошта вже зайнята іншим акаунтом.";
+    throw e;
+  }
+  el("linkPass").value = "";
+  showLinks(auth.currentUser);
+  await sendEmailVerification(auth.currentUser);
+  return "Пошту прив’язано. Перевір лист для підтвердження.";
+});
+// Discord і Roblox прив'язує Worker
+async function askLinks(extra) {
+  const r = await fetch(AUTH_URL + "/links", { method: "POST", body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(), ...extra }) });
+  if (!r.ok) throw new Error("links " + r.status);
+  return r.json();
+}
+function showSocial(state) {
+  for (const p of ["discord", "roblox"]) {
+    const linked = !!state && state.linked.includes(p);
+    el("link-" + p).hidden = !state || linked || state.own === p;
+    el("unlink-" + p).hidden = !linked;
+  }
+}
+for (const p of ["discord", "roblox"]) {
+  el("link-" + p).onclick = () => attempt(async () => {
+    const f = document.createElement("form"), i = document.createElement("input");
+    f.method = "post"; f.action = AUTH_URL + "/" + p + "/start";
+    i.type = "hidden"; i.name = "idToken"; i.value = await auth.currentUser.getIdToken();
+    f.append(i); document.body.append(f); f.submit();
+  });
+  el("unlink-" + p).onclick = () => attempt(async () => {
+    showSocial(await askLinks({ unlink: p }));
+    return "Відв’язано.";
+  });
+}
+if (location.hash.startsWith("#link=")) {
+  const result = location.hash.slice(6);
+  location.replace("#account");
+  say(result === "ok" ? "Прив’язано." : result === "taken" ? "Цей профіль уже зайнятий або в акаунті вже є інший." : "Не вдалося прив’язати. Спробуй ще раз.");
+}
 el("out").onclick = () => attempt(() => signOut(auth));
 onAuthStateChanged(auth, user => {
   form.hidden = !!user; el("user").hidden = !user;
   showUser(user);
-  pass.value = "";
+  showLinks(user);
+  showSocial(null);
+  if (user) askLinks().then(state => { if (auth.currentUser === user) showSocial(state); }).catch(e => console.warn(e.message));
+  pass.value = el("linkPass").value = "";
   draw();
 });
 function showUser(user) {
